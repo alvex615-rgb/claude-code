@@ -4,6 +4,9 @@ import random
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).parent))
+from env_verao import ENV, IDEAL  # noqa: E402
+
 proj = Path(sys.argv[1])
 A = json.load(open(sys.argv[2]))
 comp = proj / "compositions"
@@ -147,7 +150,7 @@ def perfume_scene(p, seed):
     dots, dot_css, dot_tw = dust(i, p["accent"], dur, seed)
     tw = [f'tl.fromTo("#{i}-wipe-bar", {{ xPercent: -101 }}, {{ xPercent: 101, duration: 0.75, ease: "power3.inOut" }}, 0);',
           f'tl.set("#{i}-pulse", {{ scale: 1 }}, 0);',
-          f'tl.fromTo("#{i}-glow", {{ scale: 0.5, opacity: 0 }}, {{ scale: 1, opacity: 0.6, duration: 1.0, ease: "power3.out" }}, 0.2);',
+          f'tl.fromTo("#{i}-glow", {{ scale: 0.5, opacity: 0 }}, {{ scale: 1, opacity: 0.3, duration: 1.0, ease: "power3.out" }}, 0.2);',
           f'tl.to("#{i}-glow", {{ scale: 1.2, duration: {round(dur - 1.2, 2)}, ease: "sine.inOut" }}, 1.2);',
           f'tl.fromTo("#{i}-ring", {{ rotation: -30, scale: 0.6, opacity: 0 }}, {{ rotation: 200, scale: 1.05, opacity: 0.7, duration: {dur}, ease: "none" }}, 0);',
           f'tl.fromTo("#{i}-ring2", {{ rotation: 20, scale: 0.8, opacity: 0 }}, {{ rotation: -160, scale: 1.1, opacity: 0.45, duration: {dur}, ease: "none" }}, 0);',
@@ -156,7 +159,11 @@ def perfume_scene(p, seed):
     tw += [f'tl.fromTo("#{i}-num", {{ opacity: 0, y: -40, scale: 1.6 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power4.out" }}, 0.3);',
            f'tl.fromTo("#{i}-brand", {{ opacity: 0, y: 20 }}, {{ opacity: 0.85, y: 0, duration: 0.5, ease: "power3.out" }}, 0.5);',
            f'tl.fromTo(".{i}-ch", {{ opacity: 0, y: 90, rotation: 10 }}, {{ opacity: 1, y: 0, rotation: 0, duration: 0.6, ease: "back.out(1.8)", stagger: 0.035 }}, 0.6);',
-           f'tl.fromTo("#{i}-tag", {{ opacity: 0, scale: 0.6 }}, {{ opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.5)" }}, 1.2);']
+           f'tl.fromTo("#{i}-tag", {{ opacity: 0, scale: 0.6 }}, {{ opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.5)" }}, 1.2);',
+           f'tl.fromTo("#{i}-ideal", {{ opacity: 0, x: -30 }}, {{ opacity: 1, x: 0, duration: 0.4, ease: "back.out(2)" }}, 1.45);',
+           f'tl.fromTo("#{i}-envsvg", {{ scale: 1.08, svgOrigin: "540 600" }}, {{ scale: 1, svgOrigin: "540 600", duration: 1.2, ease: "power2.out" }}, 0);']
+    env_svg, env_tw = ENV[i](i, dur)
+    tw += env_tw
     for k, (_, t) in enumerate(p["notes"], 1):
         lt = L(t)
         tw += [f'tl.fromTo("#{i}-n{k}", {{ opacity: 0, scale: 0.4, y: 30 }}, {{ opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(2.2)" }}, {lt});',
@@ -185,14 +192,18 @@ def perfume_scene(p, seed):
       #{i}-ring, #{i}-ring2 {{ position: absolute; border-radius: 50%; }}
       #{i}-ring {{ width: 440px; height: 440px; margin-left: -220px; margin-top: -220px; border: 2px solid {p["accent"]}; border-top-color: rgba(0,0,0,0); border-left-color: rgba(0,0,0,0); }}
       #{i}-ring2 {{ width: 560px; height: 560px; margin-left: -280px; margin-top: -280px; border: 1px dashed {p["accent"]}; border-bottom-color: rgba(0,0,0,0); }}
-      #{i}-ghost {{ position: absolute; right: -40px; bottom: 60px; font-family: "Playfair Display"; font-weight: 700; font-size: 520px; line-height: 1; color: {p["accent"]}; }}
+      #{i}-env {{ position: absolute; inset: 0; }}
+      #{i}-shade {{ position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,10,22,0) 0%, rgba(6,10,22,0) 27%, rgba(6,10,22,0.78) 34%, rgba(6,10,22,0.84) 62%, rgba(6,10,22,0.45) 76%, rgba(6,10,22,0.3) 100%); }}
+      #{i}-tagrow {{ margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }}
+      #{i}-ideal {{ display: inline-block; font-family: "Inter"; font-weight: 700; font-size: 28px; color: #f6efe6; border: 2px solid {p["accent"]}; padding: 6px 16px; border-radius: 999px; }}
+      #{i}-ghost {{ display: none; position: absolute; right: -40px; bottom: 60px; font-family: "Playfair Display"; font-weight: 700; font-size: 520px; line-height: 1; color: {p["accent"]}; }}
       {dot_css}
       #{i}-content {{ position: absolute; left: 130px; top: 600px; width: 650px; }}
       #{i}-num {{ font-family: "Playfair Display"; font-weight: 400; font-size: 40px; line-height: 1; color: {p["accent"]}; transform-origin: left center; }}
       #{i}-brand {{ margin-top: 10px; font-family: "Inter"; font-weight: 700; font-size: 28px; letter-spacing: 0.2em; color: #f6efe6; }}
       #{i}-name {{ margin-top: 14px; font-family: "Playfair Display"; font-weight: 700; font-size: {84 if len(p["name"]) <= 14 else 70}px; line-height: 1.05; color: #f6efe6; }}
       .{i}-ch {{ display: inline-block; }}
-      #{i}-tag {{ display: inline-block; margin-top: 22px; font-family: "Inter"; font-weight: 700; font-size: 30px; color: {p["bg"]}; background: {p["accent"]}; padding: 8px 20px; border-radius: 6px; letter-spacing: 0.14em; text-transform: uppercase; transform-origin: left center; }}
+      #{i}-tag {{ display: inline-block; margin-top: 0; font-family: "Inter"; font-weight: 700; font-size: 30px; color: {p["bg"]}; background: {p["accent"]}; padding: 8px 20px; border-radius: 6px; letter-spacing: 0.14em; text-transform: uppercase; transform-origin: left center; }}
       #{i}-notes {{ margin-top: 24px; display: flex; flex-wrap: wrap; gap: 14px; }}
       .{i}-chip {{ display: inline-block; font-family: "Inter"; font-weight: 400; font-size: 30px; color: #f6efe6; padding: 10px 20px; border: 1.5px solid {p["accent"]}; border-radius: 999px; background: rgba(255,255,255,0.04); }}
       #{i}-adjs {{ margin-top: 22px; font-family: "Playfair Display"; font-weight: 400; font-style: italic; font-size: 46px; color: {p["accent"]}; }}
@@ -201,6 +212,10 @@ def perfume_scene(p, seed):
       #{i}-wipe-bar {{ position: absolute; inset: 0; background: {p["accent"]}; }}
       {bubble_css(i)}"""
     html = f"""      <div id="{i}-bgfill" class="clip" data-start="0" data-duration="{dur}" data-layout-ignore></div>
+      <div id="{i}-env" class="clip" data-start="0" data-duration="{dur}" data-layout-ignore data-layout-allow-overflow>
+        <svg id="{i}-envsvg" viewBox="0 0 1080 1920" width="1080" height="1920">{env_svg}</svg>
+        <div id="{i}-shade"></div>
+      </div>
       <div id="{i}-fx" class="clip" data-start="0" data-duration="{dur}" data-layout-ignore data-layout-allow-overflow>
         <div id="{i}-ghost">{p["num"]}</div>
         <div id="{i}-pulse"><div id="{i}-glow"></div></div>
@@ -212,7 +227,7 @@ def perfume_scene(p, seed):
           <div id="{i}-num">{p["num"]}</div>
           <div id="{i}-brand">{p["brand"]}</div>
           <div id="{i}-name">{letters(p["name"], f"{i}-ch")}</div>
-          <div id="{i}-tag">{p["tag"]}</div>
+          <div id="{i}-tagrow"><div id="{i}-tag">{p["tag"]}</div><div id="{i}-ideal">{IDEAL[i]}</div></div>
           <div id="{i}-notes">
 {notes_html}
           </div>

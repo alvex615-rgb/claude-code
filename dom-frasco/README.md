@@ -74,6 +74,14 @@ gere a base de novo (passos 2 e 3) antes de refazer a abertura.
    e os frascos ilustrados (`bottle(...)`).
 5. Seguir os passos acima.
 
+### Cenário ideal de cada perfume
+
+`env_verao.py` desenha o fundo de cada cena de perfume mostrando onde usá-lo (praia, barco,
+piscina, escritório, happy hour) e o selo "Ideal: …" (`IDEAL`). Para outro tema, copie o
+arquivo, troque os cenários e importe no gerador (`from env_verao import ENV, IDEAL`).
+Animações de elementos com posição fixa vão num grupo interno (o GSAP substitui o
+`transform` do próprio elemento).
+
 ### Fotos reais dos frascos (próximo vídeo)
 
 Para mostrar a foto de cada perfume, use **fotos próprias** dos frascos (ou imagens com

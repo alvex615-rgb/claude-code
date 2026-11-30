@@ -3,191 +3,236 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Clínica Veterinária Ipê</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Clínica Veterinária Ipê: consultas, vacinação, cirurgia, exames e pronto atendimento 24 horas para cães e gatos.">
+<title>Dr.Vet Clínica e Pet Shop</title>
+<meta name="description" content="Dr.Vet Clínica e Pet Shop em Ribeira do Pombal: consultas, exames, cirurgias, ultrassom, raio X, internamento, farmácia, hotelzinho, táxi dog, banho e tosa. Atendimento 24 horas.">
+<meta property="og:title" content="Dr.Vet Clínica e Pet Shop">
+<meta property="og:description" content="Clínica veterinária e pet shop com atendimento 24 horas em Ribeira do Pombal.">
+<meta property="og:image" content="logo-drvet.png">
+<meta name="theme-color" content="#101533">
+<link rel="icon" href="logo-drvet.png">
+<link rel="apple-touch-icon" href="logo-drvet.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Figtree:wght@400;500;600&display=swap">
 <style>
-/* Layout: faixas horizontais de largura total, conteúdo em coluna de 1120px; hero assimétrico com cartão de plantão 24h. */
+/* Layout: abertura em duas colunas (promessa à esquerda, conversa pronta para enviar à direita);
+   serviços como índice tipográfico em vez de cards; faixa azul-marinho do plantão 24h. */
 :root {
-  --bg: #f6f8f5;
+  --navy: #101533;          /* fundo do logo */
+  --navy-2: #1b2350;
+  --red: #c8352f;           /* "Dr." e a cruz do logo */
+  --red-ink: #a92621;       /* vermelho para texto sobre claro */
+  --paper: #f5f6fa;
   --surface: #ffffff;
-  --fg: #17261f;
-  --muted: #55665d;
-  --line: #d9e2db;
-  --green: #1f5b45;
-  --green-soft: #e3eee7;
-  --ipe: #f2b705;
-  --ipe-ink: #3a2c00;
-  --alert: #b3261e;
-  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --ink: #12163a;
+  --muted: #4e5578;
+  --line: #dde0ec;
+  --on-navy: #eef0fa;
+  --on-navy-muted: #b5bbdb;
+  --bubble: #e3f6dc;
+  --font-display: "Archivo", "Arial Narrow", "Helvetica Neue", sans-serif;
   --font-body: "Figtree", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --radius: 14px;
-  --max: 1120px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --max: 1160px;
+  --radius: 12px;
+  color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0f1814; --surface: #16231d; --fg: #e6efe9; --muted: #9db1a6; --line: #284036;
-    --green: #6fc39f; --green-soft: #1c3229; --ipe: #f5c63a; --ipe-ink: #2a2000; --alert: #ff8a80;
+    --paper: #0b0f26; --surface: #141a3c; --ink: #eceefa; --muted: #a9afd2; --line: #283062;
+    --red-ink: #ff7a70; --bubble: #1f3a2a; --navy-2: #1f2858;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0f1814; --surface: #16231d; --fg: #e6efe9; --muted: #9db1a6; --line: #284036;
-  --green: #6fc39f; --green-soft: #1c3229; --ipe: #f5c63a; --ipe-ink: #2a2000; --alert: #ff8a80;
+  --paper: #0b0f26; --surface: #141a3c; --ink: #eceefa; --muted: #a9afd2; --line: #283062;
+  --red-ink: #ff7a70; --bubble: #1f3a2a; --navy-2: #1f2858;
   color-scheme: dark;
 }
+
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
-body { background: var(--bg); color: var(--fg); font: 400 1rem/1.6 var(--font-body); }
-h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; text-wrap: balance; margin: 0; }
-h2 { font-size: clamp(1.75rem, 3.5vw, 2.5rem); font-weight: 800; letter-spacing: -0.02em; }
-h3 { font-size: 1.2rem; font-weight: 700; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scrollbar-color: var(--muted) var(--paper); }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.6 var(--font-body); -webkit-font-smoothing: antialiased; }
+::selection { background: var(--red); color: #fff; }
+input, select, textarea { caret-color: var(--red); }
+img { max-width: 100%; display: block; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.02; margin: 0; text-wrap: balance; letter-spacing: -0.02em; }
+h2 { font-size: clamp(2rem, 4.6vw, 3.25rem); font-weight: 850; font-stretch: 112%; }
+h3 { font-size: 1.25rem; font-weight: 750; font-stretch: 105%; letter-spacing: -0.01em; }
 p { margin: 0; }
-a { color: var(--green); }
-:focus-visible { outline: 3px solid var(--ipe); outline-offset: 2px; border-radius: 4px; }
-
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1.5px; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; border-radius: 6px; }
 .wrap { max-width: var(--max); margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-section { padding-block: clamp(3rem, 7vw, 5.5rem); }
-.eyebrow { font-size: .78rem; font-weight: 600; text-transform: uppercase; letter-spacing: .12em; color: var(--green); }
-.section-head { display: grid; gap: .75rem; max-width: 60ch; margin-bottom: 2.5rem; }
-.section-head p { color: var(--muted); font-size: 1.05rem; }
+section { padding-block: clamp(3.5rem, 8vw, 6rem); }
+.lead { color: var(--muted); font-size: 1.125rem; max-width: 58ch; }
+.num { font-variant-numeric: tabular-nums; }
 
-/* Topo */
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
-.topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: var(--surface); border-bottom: 1px solid var(--line); }
-.topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .8rem; }
-.brand { display: flex; align-items: center; gap: .6rem; text-decoration: none; color: var(--fg); font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; }
-.brand svg { width: 34px; height: 34px; flex: none; }
-.brand small { display: block; font-family: var(--font-body); font-weight: 500; font-size: .72rem; color: var(--muted); letter-spacing: .04em; }
-nav ul { display: flex; gap: 1.4rem; list-style: none; margin: 0; padding: 0; }
-nav a { color: var(--fg); text-decoration: none; font-weight: 500; }
-nav a:hover { color: var(--green); }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: .8rem 1.3rem; border-radius: 999px; font: 600 1rem var(--font-body); text-decoration: none; border: 2px solid transparent; cursor: pointer; transition: transform .15s, background .15s; }
-.btn:hover { transform: translateY(-1px); }
-.btn-primary { background: var(--ipe); color: var(--ipe-ink); }
-.btn-ghost { background: transparent; color: var(--fg); border-color: var(--line); }
-.btn-ghost:hover { border-color: var(--green); }
-.menu-toggle { display: none; }
-@media (max-width: 860px) {
-  nav { display: none; }
-  nav.open { display: block; position: absolute; top: 100%; left: 0; right: 0; background: var(--surface); border-bottom: 1px solid var(--line); }
-  nav.open ul { flex-direction: column; gap: 0; padding: .5rem max(16px, env(safe-area-inset-right, 0px)) 1rem max(16px, env(safe-area-inset-left, 0px)); }
-  nav.open a { display: block; padding: .7rem 0; }
-  .menu-toggle { display: inline-flex; padding: .55rem .9rem; }
-  .topbar .btn-primary { display: none; }
+/* Botões: afundam ao pressionar (Emil), hover só com mouse */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 48px; padding: .75rem 1.35rem; border-radius: 999px; border: 2px solid transparent; font: 600 1rem var(--font-body); text-decoration: none; cursor: pointer; transition: transform 160ms var(--ease-out), background-color 200ms ease, border-color 200ms ease; }
+.btn:active { transform: scale(0.97); }
+.btn svg { width: 20px; height: 20px; flex: none; }
+.btn-red { background: var(--red); color: #fff; }
+.btn-line { background: transparent; color: var(--ink); border-color: var(--line); }
+@media (hover: hover) and (pointer: fine) {
+  .btn-red:hover { background: #b22c27; }
+  .btn-line:hover { border-color: var(--ink); }
+  nav a:hover { color: var(--red-ink); }
 }
 
-/* Hero */
-.hero { background: var(--green-soft); padding-block: clamp(2.5rem, 6vw, 4.5rem); overflow: hidden; }
-.hero .wrap { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
-.hero h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); font-weight: 800; letter-spacing: -0.03em; }
-.hero h1 em { font-style: normal; color: var(--green); }
-.hero-copy { display: grid; gap: 1.4rem; min-width: 0; }
-.hero-copy > p { font-size: 1.15rem; color: var(--muted); max-width: 52ch; }
-.hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
-.hero-facts { display: flex; flex-wrap: wrap; gap: 1.5rem 2.2rem; padding-top: .5rem; }
-.hero-facts div { display: grid; }
-.hero-facts strong { font-family: var(--font-display); font-size: 1.6rem; font-weight: 800; font-variant-numeric: tabular-nums; }
-.hero-facts span { font-size: .85rem; color: var(--muted); }
-.plantao { background: var(--surface); border-radius: var(--radius); padding: 1.6rem; display: grid; gap: 1rem; box-shadow: 0 18px 40px -24px rgba(23, 38, 31, .45); position: relative; }
-.plantao::before { content: ""; position: absolute; inset: -46px -46px auto auto; width: 140px; height: 140px; border-radius: 50%; background: var(--ipe); opacity: .9; z-index: -1; }
-.live { display: inline-flex; align-items: center; gap: .5rem; font-size: .8rem; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; color: var(--alert); }
-.live::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--alert); animation: pulse 1.6s infinite; }
-@keyframes pulse { 50% { opacity: .3; } }
-.phone { font-family: var(--font-display); font-size: clamp(1.6rem, 3.5vw, 2.1rem); font-weight: 800; font-variant-numeric: tabular-nums; user-select: all; }
-.plantao ul { margin: 0; padding-left: 1.1rem; color: var(--muted); display: grid; gap: .3rem; }
-.copy-row { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
-.copy-row small { color: var(--muted); }
-@media (max-width: 860px) { .hero .wrap { grid-template-columns: 1fr; } }
+/* Topo */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 20; background: var(--navy); }
+.topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 19; background: var(--navy); color: var(--on-navy); }
+.topbar .wrap { display: flex; align-items: center; gap: 1.25rem; padding-block: .6rem; }
+.brand { display: flex; align-items: center; gap: .7rem; text-decoration: none; margin-right: auto; }
+.brand img { width: 48px; height: 48px; border-radius: 50%; }
+.brand b { font-family: var(--font-display); font-weight: 850; font-stretch: 110%; font-size: 1.2rem; letter-spacing: -0.01em; display: block; line-height: 1.1; }
+.brand b span { color: #ff6b62; }
+.brand small { font-size: .78rem; color: var(--on-navy-muted); }
+nav ul { display: flex; gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
+nav a { text-decoration: none; font-weight: 500; color: var(--on-navy); }
+.open-now { display: inline-flex; align-items: center; gap: .5rem; font-weight: 600; font-size: .9rem; padding: .45rem .85rem; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; white-space: nowrap; }
+.open-now::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 0 rgba(74,222,128,.6); animation: beat 2s linear infinite; }
+@keyframes beat { 0% { box-shadow: 0 0 0 0 rgba(74,222,128,.55); } 70%, 100% { box-shadow: 0 0 0 8px rgba(74,222,128,0); } }
+.menu-toggle { display: none; background: transparent; color: var(--on-navy); border-color: rgba(255,255,255,.25); min-height: 42px; padding: .4rem .9rem; }
+@media (max-width: 900px) {
+  .menu-toggle { display: inline-flex; }
+  .open-now { display: none; }
+  nav { position: absolute; top: 100%; left: 0; right: 0; background: var(--navy); border-top: 1px solid rgba(255,255,255,.12);
+        transform-origin: top; opacity: 0; transform: translateY(-6px); visibility: hidden;
+        transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out), visibility 0s 180ms; }
+  nav.open { opacity: 1; transform: none; visibility: visible; transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out); }
+  nav ul { flex-direction: column; gap: 0; padding: .25rem max(16px, env(safe-area-inset-right, 0px)) 1rem max(16px, env(safe-area-inset-left, 0px)); }
+  nav a { display: block; padding: .8rem 0; font-size: 1.1rem; border-bottom: 1px solid rgba(255,255,255,.08); }
+}
 
-/* Serviços */
-.services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
-.service { background: var(--surface); padding: 1.7rem; display: grid; gap: .6rem; align-content: start; }
-.service svg { width: 38px; height: 38px; color: var(--green); }
-.service p { color: var(--muted); }
-.service .tag { font-size: .8rem; font-weight: 600; color: var(--green); }
-@media (max-width: 860px) { .services { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 560px) { .services { grid-template-columns: 1fr; } }
+/* Abertura */
+.hero { padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(3rem, 7vw, 5rem); }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+.hero-copy { display: grid; gap: 1.5rem; padding-top: clamp(0rem, 2vw, 1.5rem); }
+.hero h1 { font-size: clamp(2.6rem, 6.4vw, 5rem); font-weight: 900; font-stretch: 118%; letter-spacing: -0.035em; line-height: .98; }
+.hero h1 .red { color: var(--red-ink); }
+.hero-place { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; color: var(--muted); font-weight: 500; }
+.hero-place span { display: inline-flex; align-items: center; gap: .4rem; }
+.hero-place svg { width: 18px; height: 18px; color: var(--red-ink); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+/* Compositor de mensagem: a ação principal na própria abertura */
+.composer { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: clamp(1.1rem, 3vw, 1.6rem); display: grid; gap: 1rem; box-shadow: 0 24px 48px -28px rgba(16, 21, 51, .45); }
+.composer h2 { font-size: 1.5rem; font-stretch: 108%; }
+.composer > p { color: var(--muted); font-size: .95rem; }
+.reasons { display: flex; flex-wrap: wrap; gap: .45rem; border: 0; margin: 0; padding: 0; }
+.reasons legend { font-weight: 600; font-size: .9rem; margin-bottom: .5rem; padding: 0; }
+.reasons label { position: relative; }
+.reasons input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.reasons span { display: inline-block; padding: .45rem .85rem; border: 1px solid var(--line); border-radius: 999px; font-size: .9rem; font-weight: 500; transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease; }
+.reasons input:checked + span { background: var(--navy); border-color: var(--navy); color: #fff; }
+.reasons input[value="Emergência"]:checked + span { background: var(--red); border-color: var(--red); }
+.reasons input:focus-visible + span { outline: 3px solid var(--red); outline-offset: 2px; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+.field { display: grid; gap: .3rem; min-width: 0; }
+.field label { font-weight: 600; font-size: .9rem; }
+input[type="text"], select, textarea { width: 100%; font: inherit; font-size: 1rem; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: .65rem .8rem; }
+input[type="text"]:focus, select:focus, textarea:focus { outline: 2px solid var(--navy-2); outline-offset: 0; border-color: transparent; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) input[type="text"]:focus, :root:not([data-theme="light"]) select:focus, :root:not([data-theme="light"]) textarea:focus { outline-color: var(--muted); } }
+textarea { min-height: 72px; resize: vertical; }
+.preview { background: var(--paper); border-radius: 12px; padding: .9rem; display: grid; gap: .4rem; }
+.preview small { color: var(--muted); font-size: .78rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+.bubble { background: var(--bubble); border-radius: 12px 12px 12px 4px; padding: .7rem .9rem; font-size: .95rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.send { display: grid; gap: .5rem; }
+.send .btn { width: 100%; }
+.send small { color: var(--muted); font-size: .85rem; text-align: center; }
+.emerg-note { display: none; background: rgba(200, 53, 47, .1); color: var(--red-ink); border-radius: 10px; padding: .7rem .9rem; font-size: .92rem; font-weight: 500; }
+.composer.is-emergency .emerg-note { display: block; }
+@media (max-width: 900px) { .hero .wrap { grid-template-columns: 1fr; } }
+@media (max-width: 420px) { .row { grid-template-columns: 1fr; } }
+
+/* Serviços como índice */
+.services-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem 3rem; align-items: end; margin-bottom: clamp(2rem, 4vw, 3rem); }
+.index { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+.index li { display: grid; grid-template-columns: 3rem minmax(0, 15rem) minmax(0, 1fr); gap: 1rem 1.5rem; align-items: baseline; padding-block: 1.15rem; border-bottom: 1px solid var(--line); }
+.index svg { width: 28px; height: 28px; color: var(--red-ink); align-self: center; }
+.index h3 { font-size: clamp(1.3rem, 2.4vw, 1.75rem); }
+.index p { color: var(--muted); max-width: 60ch; }
+.care { margin-top: clamp(3rem, 6vw, 4.5rem); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 1.5rem 3rem; }
+.care-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+.care-item { display: grid; gap: .5rem; align-content: start; padding-top: 1rem; border-top: 2px solid var(--red); }
+.care-item svg { width: 30px; height: 30px; color: var(--ink); }
+.care-item p { color: var(--muted); font-size: .98rem; }
+@media (max-width: 760px) {
+  .services-head, .care { grid-template-columns: 1fr; }
+  .index li { grid-template-columns: 2.25rem minmax(0, 1fr); }
+  .index li p { grid-column: 2; }
+  .care-list { grid-template-columns: 1fr; }
+}
+
+/* Faixa 24h */
+.night { background: var(--navy); color: var(--on-navy); position: relative; overflow: hidden; }
+.night .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem 4rem; align-items: center; position: relative; }
+.big24 { font-family: var(--font-display); font-weight: 900; font-stretch: 125%; font-size: clamp(7rem, 22vw, 15rem); line-height: .8; letter-spacing: -0.04em; color: var(--red); }
+.big24 small { display: block; font-size: clamp(1.4rem, 3.5vw, 2.2rem); color: var(--on-navy); letter-spacing: -0.01em; margin-top: .6rem; font-stretch: 110%; }
+.night h2 { color: #fff; margin-bottom: 1rem; }
+.night p { color: var(--on-navy-muted); }
+.signs { list-style: none; margin: 1.5rem 0 2rem; padding: 0; display: grid; gap: .6rem; }
+.signs li { display: flex; gap: .7rem; align-items: baseline; color: var(--on-navy); }
+.signs li::before { content: ""; width: 8px; height: 8px; flex: none; background: var(--red); border-radius: 2px; transform: translateY(-2px); }
+.night .btn-line { color: #fff; border-color: rgba(255,255,255,.35); }
+@media (hover: hover) and (pointer: fine) { .night .btn-line:hover { border-color: #fff; } }
+@media (max-width: 760px) { .night .wrap { grid-template-columns: 1fr; } }
 
 /* Vacinas */
-.vacinas { background: var(--surface); border-block: 1px solid var(--line); }
-.tabs { display: inline-flex; gap: .3rem; padding: .3rem; background: var(--green-soft); border-radius: 999px; margin-bottom: 1.5rem; }
-.tabs button { border: 0; background: transparent; color: var(--fg); font: 600 .95rem var(--font-body); padding: .55rem 1.2rem; border-radius: 999px; cursor: pointer; }
-.tabs button[aria-selected="true"] { background: var(--surface); color: var(--green); box-shadow: 0 1px 4px rgba(0,0,0,.12); }
-.timeline { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; }
-.timeline li { border-top: 4px solid var(--ipe); padding-top: 1rem; display: grid; gap: .35rem; }
-.timeline .age { font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; font-variant-numeric: tabular-nums; }
-.timeline .vac { font-weight: 600; }
-.timeline .note { color: var(--muted); font-size: .92rem; }
-.disclaimer { margin-top: 1.8rem; font-size: .9rem; color: var(--muted); max-width: 70ch; }
+.tabs { display: inline-flex; gap: .25rem; padding: .25rem; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; margin: 1.75rem 0 2rem; }
+.tabs button { border: 0; background: transparent; color: var(--ink); font: 600 .95rem var(--font-body); padding: .55rem 1.25rem; border-radius: 999px; cursor: pointer; transition: background-color 160ms ease, color 160ms ease; }
+.tabs button[aria-selected="true"] { background: var(--navy); color: #fff; }
+.schedule { width: 100%; border-collapse: collapse; }
+.schedule th, .schedule td { text-align: left; padding: 1rem 1rem 1rem 0; border-bottom: 1px solid var(--line); vertical-align: baseline; }
+.schedule th { font-family: var(--font-display); font-weight: 800; font-stretch: 110%; font-size: 1.2rem; white-space: nowrap; font-variant-numeric: tabular-nums; width: 9rem; }
+.schedule td b { display: block; }
+.schedule td span { color: var(--muted); font-size: .95rem; }
+.table-scroll { overflow-x: auto; }
+.disclaimer { margin-top: 1.5rem; color: var(--muted); font-size: .92rem; max-width: 70ch; }
 
-/* Equipe */
-.team { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
-.vet { display: grid; gap: .5rem; }
-.avatar { aspect-ratio: 1; max-width: 100%; border-radius: var(--radius); display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: 2.4rem; color: var(--green); background: var(--green-soft); }
-.vet:nth-child(2n) .avatar { background: var(--ipe); color: var(--ipe-ink); }
-.vet p { color: var(--muted); font-size: .92rem; }
-.crmv { font-size: .8rem; font-variant-numeric: tabular-nums; color: var(--muted); letter-spacing: .02em; }
-@media (max-width: 860px) { .team { grid-template-columns: repeat(2, 1fr); } }
+/* Onde estamos */
+.visit { background: var(--surface); border-top: 1px solid var(--line); }
+.visit .wrap { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 2rem 4rem; align-items: start; }
+.addr { font-family: var(--font-display); font-weight: 800; font-stretch: 108%; font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.15; margin: 1.25rem 0 1.5rem; letter-spacing: -0.015em; }
+.contact-list { display: grid; gap: 1.1rem; margin: 0; }
+.contact-list div { display: grid; gap: .1rem; padding-bottom: 1.1rem; border-bottom: 1px solid var(--line); }
+.contact-list dt { color: var(--muted); font-size: .9rem; }
+.contact-list dd { margin: 0; font-weight: 600; font-size: 1.1rem; }
+@media (max-width: 760px) { .visit .wrap { grid-template-columns: 1fr; } }
 
-/* Agendamento */
-.booking .wrap { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
-.hours { width: 100%; border-collapse: collapse; margin-top: 1.5rem; font-variant-numeric: tabular-nums; }
-.hours th, .hours td { text-align: left; padding: .65rem 0; border-bottom: 1px solid var(--line); }
-.hours th { font-weight: 500; }
-.hours td { text-align: right; font-weight: 600; }
-.hours tr.today th, .hours tr.today td { color: var(--green); }
-form { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.25rem, 3vw, 2rem); display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.2rem; min-width: 0; }
-.field { display: grid; gap: .35rem; min-width: 0; }
-.field.full { grid-column: 1 / -1; }
-label { font-weight: 600; font-size: .92rem; }
-input, select, textarea { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: .7rem .8rem; width: 100%; }
-input:focus, select:focus, textarea:focus { outline: 2px solid var(--green); outline-offset: 0; border-color: var(--green); }
-textarea { min-height: 96px; resize: vertical; }
-.error { color: var(--alert); font-size: .82rem; min-height: 1em; }
-.form-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
-.form-foot small { color: var(--muted); max-width: 40ch; }
-.success { grid-column: 1 / -1; background: var(--green-soft); border-radius: 10px; padding: 1rem 1.2rem; }
-.success strong { color: var(--green); }
-@media (max-width: 860px) { .booking .wrap { grid-template-columns: 1fr; } }
-@media (max-width: 520px) { form { grid-template-columns: 1fr; } }
+footer { background: var(--navy); color: var(--on-navy-muted); padding-block: 2rem; font-size: .92rem; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between; }
+footer img { width: 56px; height: 56px; border-radius: 50%; }
+footer .f-brand { display: flex; align-items: center; gap: .8rem; color: var(--on-navy); }
 
-/* Contato / rodapé */
-.contact { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-.contact div { display: grid; gap: .3rem; align-content: start; }
-.contact p { color: var(--muted); }
-.contact .val { color: var(--fg); font-weight: 600; user-select: all; }
-@media (max-width: 760px) { .contact { grid-template-columns: 1fr; } }
-footer { background: var(--green); color: var(--bg); padding-block: 2rem; }
-footer .wrap { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; font-size: .9rem; }
-footer a { color: inherit; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .open-now::before { animation: none; }
+  .btn:active { transform: none; }
+  nav, nav.open { transition: opacity 150ms ease, visibility 0s; transform: none; }
+}
 </style>
 </head>
 <body>
 
 <header class="topbar">
   <div class="wrap">
-    <a class="brand" href="#inicio" aria-label="Clínica Veterinária Ipê, início">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="var(--green)"/><g fill="var(--ipe)"><ellipse cx="13" cy="15" rx="3.2" ry="4.2"/><ellipse cx="20" cy="11.5" rx="3.2" ry="4.2"/><ellipse cx="27" cy="15" rx="3.2" ry="4.2"/><path d="M20 19c-5 0-9 5.5-9 9 0 2.6 2.2 3.6 4.4 3.2 1.7-.3 3-1 4.6-1s2.9.7 4.6 1c2.2.4 4.4-.6 4.4-3.2 0-3.5-4-9-9-9z"/></g></svg>
-      <span>Ipê<small>Clínica Veterinária</small></span>
+    <a class="brand" href="#inicio">
+      <img src="logo-drvet.png" alt="" width="48" height="48">
+      <span><b><span>Dr.</span>Vet</b><small>Clínica e Pet Shop</small></span>
     </a>
     <nav id="menu" aria-label="Principal">
       <ul>
         <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#plantao">Plantão 24h</a></li>
         <li><a href="#vacinas">Vacinas</a></li>
-        <li><a href="#equipe">Equipe</a></li>
-        <li><a href="#agendar">Horários</a></li>
-        <li><a href="#contato">Contato</a></li>
+        <li><a href="#endereco">Endereço</a></li>
       </ul>
     </nav>
-    <div style="display:flex;gap:.5rem">
-      <a class="btn btn-primary" href="#agendar">Agendar consulta</a>
-      <button class="btn btn-ghost menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
-    </div>
+    <span class="open-now">Aberto 24 horas</span>
+    <button class="btn menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
   </div>
 </header>
 
@@ -195,255 +240,264 @@ footer a { color: inherit; }
   <section class="hero">
     <div class="wrap">
       <div class="hero-copy">
-        <span class="eyebrow">Cães e gatos · desde 2009</span>
-        <h1>Cuidado de perto para quem <em>cuida de você</em>.</h1>
-        <p>Consultas, vacinação, cirurgias, exames de imagem e internação no mesmo lugar, com veterinários que acompanham o seu pet da primeira vacina à terceira idade.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#agendar">Agendar consulta</a>
-          <a class="btn btn-ghost" href="#servicos">Ver serviços</a>
+        <h1>Clínica e pet shop <span class="red">aberto 24 horas</span> em Ribeira do Pombal.</h1>
+        <p class="lead">Consultas, exames, cirurgias, ultrassom, raio X e internamento. E também farmácia, banho e tosa, hotelzinho e táxi dog, tudo no mesmo endereço.</p>
+        <div class="hero-place">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Av. Abelardo Gama, 79</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Todos os dias, dia e noite</span>
         </div>
-        <div class="hero-facts">
-          <div><strong>24h</strong><span>pronto atendimento</span></div>
-          <div><strong>8</strong><span>médicos-veterinários</span></div>
-          <div><strong>12 mil</strong><span>pets atendidos</span></div>
+        <div class="hero-actions">
+          <a class="btn btn-line" href="#servicos">Ver todos os serviços</a>
         </div>
       </div>
-      <aside class="plantao" aria-labelledby="plantao-title">
-        <span class="live">Plantão aberto agora</span>
-        <h3 id="plantao-title">Emergência? Ligue antes de vir.</h3>
-        <div class="phone" id="phone">(11) 4002-8922</div>
-        <div class="copy-row">
-          <button class="btn btn-ghost" id="copy-phone" type="button">Copiar número</button>
-          <small id="copy-status" aria-live="polite"></small>
+
+      <form class="composer" id="composer" aria-labelledby="composer-title" novalidate>
+        <h2 id="composer-title">Fale com a Dr.Vet</h2>
+        <p>Escolha o assunto, a gente monta a mensagem e você envia direto para a clínica.</p>
+        <fieldset class="reasons">
+          <legend>Assunto</legend>
+          <label><input type="radio" name="reason" value="Consulta" checked><span>Consulta</span></label>
+          <label><input type="radio" name="reason" value="Emergência"><span>Emergência</span></label>
+          <label><input type="radio" name="reason" value="Exame"><span>Exame</span></label>
+          <label><input type="radio" name="reason" value="Vacina"><span>Vacina</span></label>
+          <label><input type="radio" name="reason" value="Banho e tosa"><span>Banho e tosa</span></label>
+          <label><input type="radio" name="reason" value="Hotelzinho"><span>Hotelzinho</span></label>
+          <label><input type="radio" name="reason" value="Táxi Dog"><span>Táxi Dog</span></label>
+          <label><input type="radio" name="reason" value="Farmácia"><span>Farmácia</span></label>
+        </fieldset>
+        <p class="emerg-note">Em emergência, venha direto para a clínica: estamos abertos agora.</p>
+        <div class="row">
+          <div class="field"><label for="pet">Nome do pet</label><input type="text" id="pet" autocomplete="off" placeholder="Ex.: Thor"></div>
+          <div class="field"><label for="especie">Espécie</label>
+            <select id="especie"><option>Cachorro</option><option>Gato</option><option>Cavalo</option><option>Outro</option></select></div>
         </div>
-        <ul>
-          <li>Engasgo, convulsão ou dificuldade para respirar</li>
-          <li>Atropelamento, queda ou sangramento</li>
-          <li>Suspeita de envenenamento</li>
-        </ul>
-      </aside>
+        <div class="field"><label for="obs">Detalhes <span style="font-weight:400;color:var(--muted)">(opcional)</span></label>
+          <textarea id="obs" placeholder="Ex.: está sem comer desde ontem"></textarea></div>
+        <div class="preview" aria-live="polite">
+          <small>Sua mensagem</small>
+          <div class="bubble" id="bubble"></div>
+        </div>
+        <div class="send">
+          <a class="btn btn-red" id="send" href="#" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg>
+            <span id="send-label">Enviar</span>
+          </a>
+          <small id="send-hint" aria-live="polite"></small>
+        </div>
+      </form>
     </div>
   </section>
 
   <section id="servicos">
     <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">Serviços</span>
-        <h2>Tudo o que o seu pet precisa, sem ficar rodando a cidade</h2>
-        <p>Laboratório e diagnóstico por imagem próprios: a maioria dos resultados sai no mesmo dia da consulta.</p>
+      <div class="services-head">
+        <h2>Da consulta ao banho, sem sair do lugar.</h2>
+        <p class="lead">A estrutura de diagnóstico e o pet shop ficam no mesmo endereço, então exame, internamento e remédio não viram uma volta pela cidade.</p>
       </div>
-      <div class="services">
-        <article class="service">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v3a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="12" r="2"/></svg>
-          <h3>Clínica geral</h3>
-          <p>Check-up, acompanhamento de doenças crônicas e orientação sobre alimentação e comportamento.</p>
-          <span class="tag">Consulta de 30 a 40 min</span>
-        </article>
-        <article class="service">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m18 2 4 4M15 5l4 4M10 10l4 4M3 21l4-4M7 17l-2-2 9-9 4 4-9 9z"/></svg>
-          <h3>Vacinação</h3>
-          <p>Protocolos para filhotes e adultos: V8/V10, antirrábica, gripe canina, V4/V5 e FeLV.</p>
-          <span class="tag">Carteirinha digital</span>
-        </article>
-        <article class="service">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 20 15 9M14 4l6 6-5 5-6-6zM4 20l2-6 4 4z"/></svg>
-          <h3>Cirurgia</h3>
-          <p>Castração, ortopedia e tecidos moles, com anestesia inalatória e monitoramento contínuo.</p>
-          <span class="tag">Centro cirúrgico próprio</span>
-        </article>
-        <article class="service">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 13l3-3 2 2 4-4M8 21h8"/></svg>
-          <h3>Exames e imagem</h3>
-          <p>Hemograma, bioquímico, ultrassom, raio-x digital e eletrocardiograma.</p>
-          <span class="tag">Resultado no mesmo dia</span>
-        </article>
-        <article class="service">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 3c-2 0-4 1.5-4 4.5 0 4 2 5 2.5 9 .3 2.5 1 4.5 2.5 4.5 2 0 1.5-5 4-5s2 5 4 5c1.5 0 2.2-2 2.5-4.5.5-4 2.5-5 2.5-9C21 4.5 19 3 17 3c-2.5 0-3 1.5-5 1.5S9.5 3 7 3z"/></svg>
-          <h3>Odontologia</h3>
-          <p>Limpeza com ultrassom, extrações e tratamento de doença periodontal.</p>
-          <span class="tag">Sob anestesia</span>
-        </article>
-        <article class="service">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 21V8l9-5 9 5v13M9 21v-6h6v6M12 8v4M10 10h4"/></svg>
-          <h3>Internação 24h</h3>
-          <p>Leitos separados para cães e gatos, boletim diário para o tutor e horário de visita.</p>
-          <span class="tag">Equipe a noite toda</span>
-        </article>
-      </div>
-    </div>
-  </section>
+      <ul class="index">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v3a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="12" r="2"/></svg><h3>Consultas</h3><p>Avaliação clínica, acompanhamento de tratamento e orientação sobre alimentação e vacinas.</p></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 3h6M10 3v6L5 18a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3L14 9V3"/><path d="M7.5 14h9"/></svg><h3>Exames</h3><p>Exames laboratoriais para investigar sintomas, preparar cirurgias e acompanhar a saúde do pet.</p></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 12c1.5-3 3-3 4 0s2.5 3 4 0"/></svg><h3>Ultrassom</h3><p>Exame de imagem dos órgãos internos, feito na clínica.</p></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 6v12M9 8h6M8.5 11h7M9 14h6"/></svg><h3>Raio X</h3><p>Imagem de ossos, tórax e abdômen para fraturas, quedas e investigação clínica.</p></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 20 15 9M14 4l6 6-5 5-6-6zM4 20l2-6 4 4z"/></svg><h3>Cirurgias</h3><p>Procedimentos eletivos, como castração, e cirurgias de urgência.</p></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 18V7M3 13h18v5M21 13a3 3 0 0 0-3-3h-7v3"/><circle cx="7" cy="10.5" r="1.8"/></svg><h3>Internamento</h3><p>Pet internado com acompanhamento durante o dia e a noite.</p></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-40 12 12)"/><path d="m9.3 9.7 4.9 4.6"/></svg><h3>Farmácia</h3><p>Medicamentos veterinários para sair da consulta com o tratamento em mãos.</p></li>
+      </ul>
 
-  <section class="vacinas" id="vacinas">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">Calendário de vacinas</span>
-        <h2>Primeiro ano do filhote</h2>
-        <p>Um guia do protocolo mais comum. Traga a carteirinha na consulta e montamos o calendário do seu pet.</p>
-      </div>
-      <div class="tabs" role="tablist" aria-label="Espécie">
-        <button role="tab" id="tab-cao" aria-selected="true" aria-controls="panel-cao">Cães</button>
-        <button role="tab" id="tab-gato" aria-selected="false" aria-controls="panel-gato">Gatos</button>
-      </div>
-      <ol class="timeline" id="panel-cao" role="tabpanel" aria-labelledby="tab-cao">
-        <li><span class="age">45 dias</span><span class="vac">V8 ou V10 · 1ª dose</span><span class="note">Cinomose, parvovirose, hepatite, leptospirose e outras.</span></li>
-        <li><span class="age">66 dias</span><span class="vac">V8 ou V10 · 2ª dose</span><span class="note">Intervalo de 21 a 30 dias da anterior.</span></li>
-        <li><span class="age">87 dias</span><span class="vac">V8 ou V10 · 3ª dose</span><span class="note">Alguns protocolos pedem uma 4ª dose.</span></li>
-        <li><span class="age">12 semanas</span><span class="vac">Antirrábica</span><span class="note">Obrigatória por lei. Dose única com reforço anual.</span></li>
-        <li><span class="age">Anual</span><span class="vac">Reforços</span><span class="note">V8/V10, antirrábica e, se indicado, gripe canina e giárdia.</span></li>
-      </ol>
-      <ol class="timeline" id="panel-gato" role="tabpanel" aria-labelledby="tab-gato" hidden>
-        <li><span class="age">60 dias</span><span class="vac">V4 ou V5 · 1ª dose</span><span class="note">Panleucopenia, rinotraqueíte, calicivirose e clamidiose.</span></li>
-        <li><span class="age">81 dias</span><span class="vac">V4 ou V5 · 2ª dose</span><span class="note">Intervalo de 21 a 30 dias da anterior.</span></li>
-        <li><span class="age">12 semanas</span><span class="vac">Antirrábica</span><span class="note">Dose única com reforço anual.</span></li>
-        <li><span class="age">Antes da V5</span><span class="vac">Teste FIV/FeLV</span><span class="note">A V5 inclui proteção contra leucemia felina.</span></li>
-        <li><span class="age">Anual</span><span class="vac">Reforços</span><span class="note">V4/V5 e antirrábica, mesmo para gatos que não saem de casa.</span></li>
-      </ol>
-      <p class="disclaimer">Este calendário é informativo. Idade, saúde e rotina do animal mudam o protocolo, que é sempre definido pelo médico-veterinário na consulta.</p>
-    </div>
-  </section>
-
-  <section id="equipe">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">Equipe</span>
-        <h2>Quem vai atender o seu pet</h2>
-      </div>
-      <div class="team">
-        <article class="vet"><div class="avatar" aria-hidden="true">MS</div><h3>Dra. Marina Souza</h3><p>Clínica geral e medicina felina</p><span class="crmv">CRMV-SP 00000</span></article>
-        <article class="vet"><div class="avatar" aria-hidden="true">RL</div><h3>Dr. Rafael Lima</h3><p>Cirurgia e ortopedia</p><span class="crmv">CRMV-SP 00000</span></article>
-        <article class="vet"><div class="avatar" aria-hidden="true">JA</div><h3>Dra. Juliana Alves</h3><p>Dermatologia</p><span class="crmv">CRMV-SP 00000</span></article>
-        <article class="vet"><div class="avatar" aria-hidden="true">PC</div><h3>Dr. Pedro Costa</h3><p>Diagnóstico por imagem</p><span class="crmv">CRMV-SP 00000</span></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="booking vacinas" id="agendar">
-    <div class="wrap">
-      <div>
-        <div class="section-head" style="margin-bottom:0">
-          <span class="eyebrow">Agendamento</span>
-          <h2>Marque uma consulta</h2>
-          <p>Envie o pedido e a recepção confirma o horário pelo WhatsApp em até 2 horas, dentro do horário comercial.</p>
+      <div class="care">
+        <h2>Pet shop</h2>
+        <div class="care-list">
+          <div class="care-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 12h18v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5zM6 19l-1 2M18 19l1 2M6 12V6a2 2 0 0 1 4 0"/><circle cx="13" cy="6" r="1"/><circle cx="16" cy="8" r="1"/></svg>
+            <h3>Banho e tosa</h3><p>Banho, secagem e tosa para o pet sair limpo e confortável.</p>
+          </div>
+          <div class="care-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7M5 9.5V20h14V9.5"/><path d="M9 20v-5h6v5"/></svg>
+            <h3>Hotelzinho</h3><p>Hospedagem para quando você precisa viajar ou passar o dia fora.</p>
+          </div>
+          <div class="care-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5M3 16h18v2H3z"/><circle cx="7.5" cy="18.5" r="1.5"/><circle cx="16.5" cy="18.5" r="1.5"/><path d="M5 11h14"/></svg>
+            <h3>Táxi Dog</h3><p>Buscamos e levamos o seu pet para a consulta, o banho ou o hotelzinho.</p>
+          </div>
         </div>
-        <table class="hours" aria-label="Horário de funcionamento">
+      </div>
+    </div>
+  </section>
+
+  <section class="night" id="plantao">
+    <div class="wrap">
+      <div class="big24 num" aria-hidden="true">24h<small>todos os dias</small></div>
+      <div>
+        <h2>Emergência não marca hora.</h2>
+        <p>A Dr.Vet atende 24 horas. Se o seu pet mostrar algum destes sinais, venha direto para a clínica:</p>
+        <ul class="signs">
+          <li>Dificuldade para respirar, engasgo ou gengiva roxa</li>
+          <li>Convulsão, desmaio ou fraqueza súbita</li>
+          <li>Atropelamento, queda ou sangramento que não para</li>
+          <li>Suspeita de envenenamento ou picada de cobra</li>
+          <li>Barriga inchada e tentativas de vomitar sem sucesso</li>
+        </ul>
+        <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=Avenida%20Abelardo%20Gama%2C%2079%2C%20Ribeira%20do%20Pombal%20-%20BA" target="_blank" rel="noopener">Abrir rota no mapa</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="vacinas">
+    <div class="wrap">
+      <h2>Vacinas do filhote</h2>
+      <p class="lead" style="margin-top:1rem">O protocolo mais comum no primeiro ano. Traga a carteirinha na consulta para montarmos o calendário do seu pet.</p>
+      <div class="tabs" role="tablist" aria-label="Espécie">
+        <button type="button" role="tab" id="tab-cao" aria-selected="true" aria-controls="panel-cao">Cães</button>
+        <button type="button" role="tab" id="tab-gato" aria-selected="false" aria-controls="panel-gato" tabindex="-1">Gatos</button>
+      </div>
+      <div class="table-scroll" id="panel-cao" role="tabpanel" aria-labelledby="tab-cao">
+        <table class="schedule">
           <tbody>
-            <tr data-days="1,2,3,4,5"><th scope="row">Segunda a sexta</th><td>8h às 20h</td></tr>
-            <tr data-days="6"><th scope="row">Sábado</th><td>8h às 14h</td></tr>
-            <tr data-days="0"><th scope="row">Domingo e feriados</th><td>Só plantão</td></tr>
-            <tr><th scope="row">Pronto atendimento</th><td>24 horas</td></tr>
+            <tr><th scope="row">45 dias</th><td><b>V8 ou V10, 1ª dose</b><span>Cinomose, parvovirose, hepatite, leptospirose e outras.</span></td></tr>
+            <tr><th scope="row">+21 a 30 dias</th><td><b>V8 ou V10, 2ª dose</b><span>Contados a partir da dose anterior.</span></td></tr>
+            <tr><th scope="row">+21 a 30 dias</th><td><b>V8 ou V10, 3ª dose</b><span>Alguns protocolos pedem uma 4ª dose.</span></td></tr>
+            <tr><th scope="row">12 semanas</th><td><b>Antirrábica</b><span>Obrigatória. Dose única com reforço anual.</span></td></tr>
+            <tr><th scope="row">Todo ano</th><td><b>Reforços</b><span>V8/V10, antirrábica e, se indicado, gripe canina e giárdia.</span></td></tr>
           </tbody>
         </table>
       </div>
-      <form id="booking-form" novalidate>
-        <div class="field"><label for="tutor">Seu nome</label><input id="tutor" name="tutor" autocomplete="name" required><span class="error" id="err-tutor"></span></div>
-        <div class="field"><label for="whats">WhatsApp</label><input id="whats" name="whats" type="tel" inputmode="tel" placeholder="(11) 90000-0000" autocomplete="tel" required><span class="error" id="err-whats"></span></div>
-        <div class="field"><label for="pet">Nome do pet</label><input id="pet" name="pet" required><span class="error" id="err-pet"></span></div>
-        <div class="field"><label for="especie">Espécie</label><select id="especie" name="especie"><option>Cão</option><option>Gato</option><option>Outro</option></select></div>
-        <div class="field"><label for="servico">Serviço</label><select id="servico" name="servico"><option>Consulta clínica</option><option>Vacinação</option><option>Exames</option><option>Avaliação cirúrgica</option><option>Odontologia</option></select></div>
-        <div class="field"><label for="data">Data preferida</label><input id="data" name="data" type="date" required><span class="error" id="err-data"></span></div>
-        <div class="field full"><label for="obs">O que está acontecendo? <span style="font-weight:400;color:var(--muted)">(opcional)</span></label><textarea id="obs" name="obs" placeholder="Ex.: está coçando a orelha há uma semana"></textarea></div>
-        <div class="form-foot">
-          <small>Para emergências, ligue para o plantão. Este formulário não é monitorado em tempo real.</small>
-          <button class="btn btn-primary" type="submit">Enviar pedido</button>
-        </div>
-        <div class="success" id="success" hidden aria-live="polite"></div>
-      </form>
+      <div class="table-scroll" id="panel-gato" role="tabpanel" aria-labelledby="tab-gato" hidden>
+        <table class="schedule">
+          <tbody>
+            <tr><th scope="row">60 dias</th><td><b>V4 ou V5, 1ª dose</b><span>Panleucopenia, rinotraqueíte, calicivirose e clamidiose.</span></td></tr>
+            <tr><th scope="row">+21 a 30 dias</th><td><b>V4 ou V5, 2ª dose</b><span>Contados a partir da dose anterior.</span></td></tr>
+            <tr><th scope="row">Antes da V5</th><td><b>Teste FIV/FeLV</b><span>A V5 inclui proteção contra a leucemia felina.</span></td></tr>
+            <tr><th scope="row">12 semanas</th><td><b>Antirrábica</b><span>Dose única com reforço anual.</span></td></tr>
+            <tr><th scope="row">Todo ano</th><td><b>Reforços</b><span>V4/V5 e antirrábica, mesmo para gatos que não saem de casa.</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="disclaimer">Calendário informativo. Idade, saúde e rotina do animal mudam o protocolo, que é sempre definido pelo médico-veterinário na consulta.</p>
     </div>
   </section>
 
-  <section id="contato">
+  <section class="visit" id="endereco">
     <div class="wrap">
-      <div class="section-head"><span class="eyebrow">Contato</span><h2>Como chegar</h2></div>
-      <div class="contact">
-        <div><h3>Endereço</h3><p class="val">Rua dos Ipês, 450 · Vila Mariana</p><p>São Paulo – SP · CEP 04000-000</p><p>Estacionamento gratuito no local</p></div>
-        <div><h3>Telefones</h3><p class="val">(11) 4002-8922</p><p>Plantão 24h e agendamento</p><p class="val">(11) 90000-0000</p><p>WhatsApp da recepção</p></div>
-        <div><h3>E-mail</h3><p class="val">contato@clinicaipe.vet.br</p><p>Resultados de exames e orçamentos</p></div>
+      <div>
+        <h2>Onde estamos</h2>
+        <p class="addr">Avenida Abelardo Gama, 79<br>Ribeira do Pombal – BA</p>
+        <a class="btn btn-red" href="https://www.google.com/maps/search/?api=1&amp;query=Avenida%20Abelardo%20Gama%2C%2079%2C%20Ribeira%20do%20Pombal%20-%20BA" target="_blank" rel="noopener">Como chegar</a>
       </div>
+      <dl class="contact-list">
+        <div><dt>Funcionamento</dt><dd>24 horas, todos os dias</dd></div>
+        <div id="phone-row" hidden><dt>WhatsApp</dt><dd class="num" id="phone-text"></dd></div>
+        <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/dr.vet_clinica/" target="_blank" rel="noopener">@dr.vet_clinica</a></dd></div>
+      </dl>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>© <span id="year">2026</span> Clínica Veterinária Ipê · Responsável técnica: Dra. Marina Souza, CRMV-SP 00000</span>
-    <a href="#inicio">Voltar ao topo</a>
+    <div class="f-brand"><img src="logo-drvet.png" alt="Logo Dr.Vet Clínica e Pet Shop" width="56" height="56"><span>Dr.Vet Clínica e Pet Shop<br>Ribeira do Pombal – BA</span></div>
+    <span>© <span id="year">2026</span> Dr.Vet · <a href="https://www.instagram.com/dr.vet_clinica/" target="_blank" rel="noopener">Instagram</a></span>
   </div>
 </footer>
 
 <script>
+/* ===== CONFIGURAÇÃO =====
+   Coloque aqui o WhatsApp da clínica (só números, com 55 + DDD).
+   Ex.: "5575999999999". Enquanto estiver vazio, o botão envia pelo Instagram. */
+var CONFIG = {
+  whatsapp: "",
+  instagram: "dr.vet_clinica"
+};
+
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   $('year').textContent = new Date().getFullYear();
 
-  // Menu mobile
+  // Telefone (só aparece quando configurado)
+  var digits = CONFIG.whatsapp.replace(/\D/g, '');
+  if (digits.length >= 12) {
+    var local = digits.slice(2);
+    $('phone-text').textContent = '(' + local.slice(0, 2) + ') ' + local.slice(2, local.length - 4) + '-' + local.slice(-4);
+    $('phone-row').hidden = false;
+  }
+
+  // Menu
   var toggle = $('menu-toggle'), menu = $('menu');
   toggle.addEventListener('click', function () {
     var open = menu.classList.toggle('open');
     toggle.setAttribute('aria-expanded', open);
   });
   menu.addEventListener('click', function (e) {
-    if (e.target.tagName === 'A') { menu.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); }
+    if (e.target.closest('a')) { menu.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && menu.classList.contains('open')) { menu.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); toggle.focus(); }
   });
 
-  // Copiar telefone
-  $('copy-phone').addEventListener('click', function () {
-    var text = $('phone').textContent, status = $('copy-status');
-    var fallback = function () {
-      var r = document.createRange(); r.selectNodeContents($('phone'));
-      var s = getSelection(); s.removeAllRanges(); s.addRange(r);
-      status.textContent = 'Número selecionado. Use Ctrl+C para copiar.';
+  // Compositor de mensagem
+  var form = $('composer'), bubble = $('bubble'), send = $('send');
+  function reason() { return form.querySelector('input[name="reason"]:checked').value; }
+  function message() {
+    var r = reason(), pet = $('pet').value.trim(), esp = $('especie').value.toLowerCase(), obs = $('obs').value.trim();
+    var who = pet ? pet + ' (' + esp + ')' : 'meu ' + esp;
+    if (esp === 'outro') who = pet ? pet : 'meu pet';
+    var lines = {
+      'Consulta': 'Olá, Dr.Vet! Quero marcar uma consulta para ' + who + '.',
+      'Emergência': 'Olá, Dr.Vet! É uma EMERGÊNCIA com ' + who + '. Estou a caminho da clínica.',
+      'Exame': 'Olá, Dr.Vet! Quero saber sobre exames para ' + who + '.',
+      'Vacina': 'Olá, Dr.Vet! Quero vacinar ' + who + '.',
+      'Banho e tosa': 'Olá, Dr.Vet! Quero agendar banho e tosa para ' + who + '.',
+      'Hotelzinho': 'Olá, Dr.Vet! Quero reservar o hotelzinho para ' + who + '.',
+      'Táxi Dog': 'Olá, Dr.Vet! Preciso do Táxi Dog para ' + who + '.',
+      'Farmácia': 'Olá, Dr.Vet! Quero saber se vocês têm um medicamento para ' + who + '.'
     };
+    return lines[r] + (obs ? '\n' + obs : '');
+  }
+  function update() {
+    var text = message();
+    bubble.textContent = text;
+    form.classList.toggle('is-emergency', reason() === 'Emergência');
+    if (digits.length >= 12) {
+      send.href = 'https://wa.me/' + digits + '?text=' + encodeURIComponent(text);
+      $('send-label').textContent = 'Enviar pelo WhatsApp';
+      $('send-hint').textContent = 'Abre o WhatsApp com a mensagem pronta.';
+    } else {
+      send.href = 'https://ig.me/m/' + CONFIG.instagram;
+      $('send-label').textContent = 'Enviar pelo Instagram';
+      if (!$('send-hint').dataset.copied) $('send-hint').textContent = 'Copiamos a mensagem; é só colar na conversa.';
+    }
+  }
+  form.addEventListener('input', update);
+  form.addEventListener('change', update);
+  form.addEventListener('submit', function (e) { e.preventDefault(); });
+  send.addEventListener('click', function () {
+    if (digits.length >= 12) return;
+    var hint = $('send-hint');
+    hint.dataset.copied = '1';
     try {
-      navigator.clipboard.writeText(text).then(function () { status.textContent = 'Número copiado.'; }, fallback);
-    } catch (e) { fallback(); }
+      navigator.clipboard.writeText(message()).then(
+        function () { hint.textContent = 'Mensagem copiada. Cole na conversa do Instagram.'; },
+        function () { hint.textContent = 'Copie a mensagem acima e cole na conversa do Instagram.'; });
+    } catch (err) { hint.textContent = 'Copie a mensagem acima e cole na conversa do Instagram.'; }
   });
+  update();
 
-  // Abas de vacina
-  var tabs = document.querySelectorAll('[role="tab"]');
-  tabs.forEach(function (tab) {
-    tab.addEventListener('click', function () {
-      tabs.forEach(function (t) {
-        var sel = t === tab;
-        t.setAttribute('aria-selected', sel);
-        $(t.getAttribute('aria-controls')).hidden = !sel;
-      });
+  // Abas de vacina (setas do teclado também funcionam)
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  function select(tab) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      $(t.getAttribute('aria-controls')).hidden = !on;
     });
-  });
-
-  // Destaca o dia de hoje na tabela de horários
-  var today = String(new Date().getDay());
-  document.querySelectorAll('.hours tr[data-days]').forEach(function (tr) {
-    if (tr.dataset.days.split(',').indexOf(today) > -1) tr.classList.add('today');
-  });
-
-  // Formulário
-  var form = $('booking-form'), dateInput = $('data');
-  var iso = function (d) { return d.toISOString().slice(0, 10); };
-  dateInput.min = iso(new Date());
-  var dflt = new Date(); dflt.setDate(dflt.getDate() + 2); dateInput.value = iso(dflt);
-
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var ok = true;
-    var check = function (id, valid, msg) {
-      $('err-' + id).textContent = valid ? '' : msg;
-      if (!valid) ok = false;
-    };
-    check('tutor', $('tutor').value.trim().length > 1, 'Informe seu nome.');
-    check('whats', $('whats').value.replace(/\D/g, '').length >= 10, 'Informe o número com DDD.');
-    check('pet', $('pet').value.trim().length > 0, 'Informe o nome do pet.');
-    check('data', !!dateInput.value && dateInput.value >= dateInput.min, 'Escolha uma data a partir de hoje.');
-    if (!ok) return;
-    var d = new Date(dateInput.value + 'T12:00:00');
-    var when = d.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
-    var box = $('success');
-    box.innerHTML = '';
-    var strong = document.createElement('strong');
-    strong.textContent = 'Pedido pronto: ' + $('servico').value + ' para ' + $('pet').value.trim() + ', ' + when + '.';
-    var p = document.createElement('p');
-    p.textContent = 'Nesta versão de demonstração o pedido não é enviado. Quando o site for conectado a um sistema de agendamento, a recepção confirmará pelo WhatsApp ' + $('whats').value + '.';
-    box.append(strong, p);
-    box.hidden = false;
+  }
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { select(tab); });
+    tab.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      var next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      select(next); next.focus();
+    });
   });
 })();
 </script>

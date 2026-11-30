@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clínica Veterinária Ipê</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Clínica Veterinária Ipê: consultas, vacinação, cirurgia, exames e pronto atendimento 24 horas para cães e gatos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap">
+<style>
+/* Layout: faixas horizontais de largura total, conteúdo em coluna de 1120px; hero assimétrico com cartão de plantão 24h. */
+:root {
+  --bg: #f6f8f5;
+  --surface: #ffffff;
+  --fg: #17261f;
+  --muted: #55665d;
+  --line: #d9e2db;
+  --green: #1f5b45;
+  --green-soft: #e3eee7;
+  --ipe: #f2b705;
+  --ipe-ink: #3a2c00;
+  --alert: #b3261e;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Figtree", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --radius: 14px;
+  --max: 1120px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1814; --surface: #16231d; --fg: #e6efe9; --muted: #9db1a6; --line: #284036;
+    --green: #6fc39f; --green-soft: #1c3229; --ipe: #f5c63a; --ipe-ink: #2a2000; --alert: #ff8a80;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1814; --surface: #16231d; --fg: #e6efe9; --muted: #9db1a6; --line: #284036;
+  --green: #6fc39f; --green-soft: #1c3229; --ipe: #f5c63a; --ipe-ink: #2a2000; --alert: #ff8a80;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+body { background: var(--bg); color: var(--fg); font: 400 1rem/1.6 var(--font-body); }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; text-wrap: balance; margin: 0; }
+h2 { font-size: clamp(1.75rem, 3.5vw, 2.5rem); font-weight: 800; letter-spacing: -0.02em; }
+h3 { font-size: 1.2rem; font-weight: 700; }
+p { margin: 0; }
+a { color: var(--green); }
+:focus-visible { outline: 3px solid var(--ipe); outline-offset: 2px; border-radius: 4px; }
+
+.wrap { max-width: var(--max); margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+section { padding-block: clamp(3rem, 7vw, 5.5rem); }
+.eyebrow { font-size: .78rem; font-weight: 600; text-transform: uppercase; letter-spacing: .12em; color: var(--green); }
+.section-head { display: grid; gap: .75rem; max-width: 60ch; margin-bottom: 2.5rem; }
+.section-head p { color: var(--muted); font-size: 1.05rem; }
+
+/* Topo */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+.topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: var(--surface); border-bottom: 1px solid var(--line); }
+.topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .8rem; }
+.brand { display: flex; align-items: center; gap: .6rem; text-decoration: none; color: var(--fg); font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; }
+.brand svg { width: 34px; height: 34px; flex: none; }
+.brand small { display: block; font-family: var(--font-body); font-weight: 500; font-size: .72rem; color: var(--muted); letter-spacing: .04em; }
+nav ul { display: flex; gap: 1.4rem; list-style: none; margin: 0; padding: 0; }
+nav a { color: var(--fg); text-decoration: none; font-weight: 500; }
+nav a:hover { color: var(--green); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: .8rem 1.3rem; border-radius: 999px; font: 600 1rem var(--font-body); text-decoration: none; border: 2px solid transparent; cursor: pointer; transition: transform .15s, background .15s; }
+.btn:hover { transform: translateY(-1px); }
+.btn-primary { background: var(--ipe); color: var(--ipe-ink); }
+.btn-ghost { background: transparent; color: var(--fg); border-color: var(--line); }
+.btn-ghost:hover { border-color: var(--green); }
+.menu-toggle { display: none; }
+@media (max-width: 860px) {
+  nav { display: none; }
+  nav.open { display: block; position: absolute; top: 100%; left: 0; right: 0; background: var(--surface); border-bottom: 1px solid var(--line); }
+  nav.open ul { flex-direction: column; gap: 0; padding: .5rem max(16px, env(safe-area-inset-right, 0px)) 1rem max(16px, env(safe-area-inset-left, 0px)); }
+  nav.open a { display: block; padding: .7rem 0; }
+  .menu-toggle { display: inline-flex; padding: .55rem .9rem; }
+  .topbar .btn-primary { display: none; }
+}
+
+/* Hero */
+.hero { background: var(--green-soft); padding-block: clamp(2.5rem, 6vw, 4.5rem); overflow: hidden; }
+.hero .wrap { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+.hero h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); font-weight: 800; letter-spacing: -0.03em; }
+.hero h1 em { font-style: normal; color: var(--green); }
+.hero-copy { display: grid; gap: 1.4rem; min-width: 0; }
+.hero-copy > p { font-size: 1.15rem; color: var(--muted); max-width: 52ch; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.hero-facts { display: flex; flex-wrap: wrap; gap: 1.5rem 2.2rem; padding-top: .5rem; }
+.hero-facts div { display: grid; }
+.hero-facts strong { font-family: var(--font-display); font-size: 1.6rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.hero-facts span { font-size: .85rem; color: var(--muted); }
+.plantao { background: var(--surface); border-radius: var(--radius); padding: 1.6rem; display: grid; gap: 1rem; box-shadow: 0 18px 40px -24px rgba(23, 38, 31, .45); position: relative; }
+.plantao::before { content: ""; position: absolute; inset: -46px -46px auto auto; width: 140px; height: 140px; border-radius: 50%; background: var(--ipe); opacity: .9; z-index: -1; }
+.live { display: inline-flex; align-items: center; gap: .5rem; font-size: .8rem; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; color: var(--alert); }
+.live::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--alert); animation: pulse 1.6s infinite; }
+@keyframes pulse { 50% { opacity: .3; } }
+.phone { font-family: var(--font-display); font-size: clamp(1.6rem, 3.5vw, 2.1rem); font-weight: 800; font-variant-numeric: tabular-nums; user-select: all; }
+.plantao ul { margin: 0; padding-left: 1.1rem; color: var(--muted); display: grid; gap: .3rem; }
+.copy-row { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+.copy-row small { color: var(--muted); }
+@media (max-width: 860px) { .hero .wrap { grid-template-columns: 1fr; } }
+
+/* Serviços */
+.services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.service { background: var(--surface); padding: 1.7rem; display: grid; gap: .6rem; align-content: start; }
+.service svg { width: 38px; height: 38px; color: var(--green); }
+.service p { color: var(--muted); }
+.service .tag { font-size: .8rem; font-weight: 600; color: var(--green); }
+@media (max-width: 860px) { .services { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .services { grid-template-columns: 1fr; } }
+
+/* Vacinas */
+.vacinas { background: var(--surface); border-block: 1px solid var(--line); }
+.tabs { display: inline-flex; gap: .3rem; padding: .3rem; background: var(--green-soft); border-radius: 999px; margin-bottom: 1.5rem; }
+.tabs button { border: 0; background: transparent; color: var(--fg); font: 600 .95rem var(--font-body); padding: .55rem 1.2rem; border-radius: 999px; cursor: pointer; }
+.tabs button[aria-selected="true"] { background: var(--surface); color: var(--green); box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; }
+.timeline li { border-top: 4px solid var(--ipe); padding-top: 1rem; display: grid; gap: .35rem; }
+.timeline .age { font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+.timeline .vac { font-weight: 600; }
+.timeline .note { color: var(--muted); font-size: .92rem; }
+.disclaimer { margin-top: 1.8rem; font-size: .9rem; color: var(--muted); max-width: 70ch; }
+
+/* Equipe */
+.team { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+.vet { display: grid; gap: .5rem; }
+.avatar { aspect-ratio: 1; max-width: 100%; border-radius: var(--radius); display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: 2.4rem; color: var(--green); background: var(--green-soft); }
+.vet:nth-child(2n) .avatar { background: var(--ipe); color: var(--ipe-ink); }
+.vet p { color: var(--muted); font-size: .92rem; }
+.crmv { font-size: .8rem; font-variant-numeric: tabular-nums; color: var(--muted); letter-spacing: .02em; }
+@media (max-width: 860px) { .team { grid-template-columns: repeat(2, 1fr); } }
+
+/* Agendamento */
+.booking .wrap { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+.hours { width: 100%; border-collapse: collapse; margin-top: 1.5rem; font-variant-numeric: tabular-nums; }
+.hours th, .hours td { text-align: left; padding: .65rem 0; border-bottom: 1px solid var(--line); }
+.hours th { font-weight: 500; }
+.hours td { text-align: right; font-weight: 600; }
+.hours tr.today th, .hours tr.today td { color: var(--green); }
+form { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.25rem, 3vw, 2rem); display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.2rem; min-width: 0; }
+.field { display: grid; gap: .35rem; min-width: 0; }
+.field.full { grid-column: 1 / -1; }
+label { font-weight: 600; font-size: .92rem; }
+input, select, textarea { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: .7rem .8rem; width: 100%; }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--green); outline-offset: 0; border-color: var(--green); }
+textarea { min-height: 96px; resize: vertical; }
+.error { color: var(--alert); font-size: .82rem; min-height: 1em; }
+.form-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
+.form-foot small { color: var(--muted); max-width: 40ch; }
+.success { grid-column: 1 / -1; background: var(--green-soft); border-radius: 10px; padding: 1rem 1.2rem; }
+.success strong { color: var(--green); }
+@media (max-width: 860px) { .booking .wrap { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { form { grid-template-columns: 1fr; } }
+
+/* Contato / rodapé */
+.contact { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.contact div { display: grid; gap: .3rem; align-content: start; }
+.contact p { color: var(--muted); }
+.contact .val { color: var(--fg); font-weight: 600; user-select: all; }
+@media (max-width: 760px) { .contact { grid-template-columns: 1fr; } }
+footer { background: var(--green); color: var(--bg); padding-block: 2rem; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; font-size: .9rem; }
+footer a { color: inherit; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Clínica Veterinária Ipê, início">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="var(--green)"/><g fill="var(--ipe)"><ellipse cx="13" cy="15" rx="3.2" ry="4.2"/><ellipse cx="20" cy="11.5" rx="3.2" ry="4.2"/><ellipse cx="27" cy="15" rx="3.2" ry="4.2"/><path d="M20 19c-5 0-9 5.5-9 9 0 2.6 2.2 3.6 4.4 3.2 1.7-.3 3-1 4.6-1s2.9.7 4.6 1c2.2.4 4.4-.6 4.4-3.2 0-3.5-4-9-9-9z"/></g></svg>
+      <span>Ipê<small>Clínica Veterinária</small></span>
+    </a>
+    <nav id="menu" aria-label="Principal">
+      <ul>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#vacinas">Vacinas</a></li>
+        <li><a href="#equipe">Equipe</a></li>
+        <li><a href="#agendar">Horários</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+    <div style="display:flex;gap:.5rem">
+      <a class="btn btn-primary" href="#agendar">Agendar consulta</a>
+      <button class="btn btn-ghost menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <span class="eyebrow">Cães e gatos · desde 2009</span>
+        <h1>Cuidado de perto para quem <em>cuida de você</em>.</h1>
+        <p>Consultas, vacinação, cirurgias, exames de imagem e internação no mesmo lugar, com veterinários que acompanham o seu pet da primeira vacina à terceira idade.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#agendar">Agendar consulta</a>
+          <a class="btn btn-ghost" href="#servicos">Ver serviços</a>
+        </div>
+        <div class="hero-facts">
+          <div><strong>24h</strong><span>pronto atendimento</span></div>
+          <div><strong>8</strong><span>médicos-veterinários</span></div>
+          <div><strong>12 mil</strong><span>pets atendidos</span></div>
+        </div>
+      </div>
+      <aside class="plantao" aria-labelledby="plantao-title">
+        <span class="live">Plantão aberto agora</span>
+        <h3 id="plantao-title">Emergência? Ligue antes de vir.</h3>
+        <div class="phone" id="phone">(11) 4002-8922</div>
+        <div class="copy-row">
+          <button class="btn btn-ghost" id="copy-phone" type="button">Copiar número</button>
+          <small id="copy-status" aria-live="polite"></small>
+        </div>
+        <ul>
+          <li>Engasgo, convulsão ou dificuldade para respirar</li>
+          <li>Atropelamento, queda ou sangramento</li>
+          <li>Suspeita de envenenamento</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section id="servicos">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Serviços</span>
+        <h2>Tudo o que o seu pet precisa, sem ficar rodando a cidade</h2>
+        <p>Laboratório e diagnóstico por imagem próprios: a maioria dos resultados sai no mesmo dia da consulta.</p>
+      </div>
+      <div class="services">
+        <article class="service">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v3a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="12" r="2"/></svg>
+          <h3>Clínica geral</h3>
+          <p>Check-up, acompanhamento de doenças crônicas e orientação sobre alimentação e comportamento.</p>
+          <span class="tag">Consulta de 30 a 40 min</span>
+        </article>
+        <article class="service">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m18 2 4 4M15 5l4 4M10 10l4 4M3 21l4-4M7 17l-2-2 9-9 4 4-9 9z"/></svg>
+          <h3>Vacinação</h3>
+          <p>Protocolos para filhotes e adultos: V8/V10, antirrábica, gripe canina, V4/V5 e FeLV.</p>
+          <span class="tag">Carteirinha digital</span>
+        </article>
+        <article class="service">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 20 15 9M14 4l6 6-5 5-6-6zM4 20l2-6 4 4z"/></svg>
+          <h3>Cirurgia</h3>
+          <p>Castração, ortopedia e tecidos moles, com anestesia inalatória e monitoramento contínuo.</p>
+          <span class="tag">Centro cirúrgico próprio</span>
+        </article>
+        <article class="service">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 13l3-3 2 2 4-4M8 21h8"/></svg>
+          <h3>Exames e imagem</h3>
+          <p>Hemograma, bioquímico, ultrassom, raio-x digital e eletrocardiograma.</p>
+          <span class="tag">Resultado no mesmo dia</span>
+        </article>
+        <article class="service">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 3c-2 0-4 1.5-4 4.5 0 4 2 5 2.5 9 .3 2.5 1 4.5 2.5 4.5 2 0 1.5-5 4-5s2 5 4 5c1.5 0 2.2-2 2.5-4.5.5-4 2.5-5 2.5-9C21 4.5 19 3 17 3c-2.5 0-3 1.5-5 1.5S9.5 3 7 3z"/></svg>
+          <h3>Odontologia</h3>
+          <p>Limpeza com ultrassom, extrações e tratamento de doença periodontal.</p>
+          <span class="tag">Sob anestesia</span>
+        </article>
+        <article class="service">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 21V8l9-5 9 5v13M9 21v-6h6v6M12 8v4M10 10h4"/></svg>
+          <h3>Internação 24h</h3>
+          <p>Leitos separados para cães e gatos, boletim diário para o tutor e horário de visita.</p>
+          <span class="tag">Equipe a noite toda</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="vacinas" id="vacinas">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Calendário de vacinas</span>
+        <h2>Primeiro ano do filhote</h2>
+        <p>Um guia do protocolo mais comum. Traga a carteirinha na consulta e montamos o calendário do seu pet.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Espécie">
+        <button role="tab" id="tab-cao" aria-selected="true" aria-controls="panel-cao">Cães</button>
+        <button role="tab" id="tab-gato" aria-selected="false" aria-controls="panel-gato">Gatos</button>
+      </div>
+      <ol class="timeline" id="panel-cao" role="tabpanel" aria-labelledby="tab-cao">
+        <li><span class="age">45 dias</span><span class="vac">V8 ou V10 · 1ª dose</span><span class="note">Cinomose, parvovirose, hepatite, leptospirose e outras.</span></li>
+        <li><span class="age">66 dias</span><span class="vac">V8 ou V10 · 2ª dose</span><span class="note">Intervalo de 21 a 30 dias da anterior.</span></li>
+        <li><span class="age">87 dias</span><span class="vac">V8 ou V10 · 3ª dose</span><span class="note">Alguns protocolos pedem uma 4ª dose.</span></li>
+        <li><span class="age">12 semanas</span><span class="vac">Antirrábica</span><span class="note">Obrigatória por lei. Dose única com reforço anual.</span></li>
+        <li><span class="age">Anual</span><span class="vac">Reforços</span><span class="note">V8/V10, antirrábica e, se indicado, gripe canina e giárdia.</span></li>
+      </ol>
+      <ol class="timeline" id="panel-gato" role="tabpanel" aria-labelledby="tab-gato" hidden>
+        <li><span class="age">60 dias</span><span class="vac">V4 ou V5 · 1ª dose</span><span class="note">Panleucopenia, rinotraqueíte, calicivirose e clamidiose.</span></li>
+        <li><span class="age">81 dias</span><span class="vac">V4 ou V5 · 2ª dose</span><span class="note">Intervalo de 21 a 30 dias da anterior.</span></li>
+        <li><span class="age">12 semanas</span><span class="vac">Antirrábica</span><span class="note">Dose única com reforço anual.</span></li>
+        <li><span class="age">Antes da V5</span><span class="vac">Teste FIV/FeLV</span><span class="note">A V5 inclui proteção contra leucemia felina.</span></li>
+        <li><span class="age">Anual</span><span class="vac">Reforços</span><span class="note">V4/V5 e antirrábica, mesmo para gatos que não saem de casa.</span></li>
+      </ol>
+      <p class="disclaimer">Este calendário é informativo. Idade, saúde e rotina do animal mudam o protocolo, que é sempre definido pelo médico-veterinário na consulta.</p>
+    </div>
+  </section>
+
+  <section id="equipe">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Equipe</span>
+        <h2>Quem vai atender o seu pet</h2>
+      </div>
+      <div class="team">
+        <article class="vet"><div class="avatar" aria-hidden="true">MS</div><h3>Dra. Marina Souza</h3><p>Clínica geral e medicina felina</p><span class="crmv">CRMV-SP 00000</span></article>
+        <article class="vet"><div class="avatar" aria-hidden="true">RL</div><h3>Dr. Rafael Lima</h3><p>Cirurgia e ortopedia</p><span class="crmv">CRMV-SP 00000</span></article>
+        <article class="vet"><div class="avatar" aria-hidden="true">JA</div><h3>Dra. Juliana Alves</h3><p>Dermatologia</p><span class="crmv">CRMV-SP 00000</span></article>
+        <article class="vet"><div class="avatar" aria-hidden="true">PC</div><h3>Dr. Pedro Costa</h3><p>Diagnóstico por imagem</p><span class="crmv">CRMV-SP 00000</span></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="booking vacinas" id="agendar">
+    <div class="wrap">
+      <div>
+        <div class="section-head" style="margin-bottom:0">
+          <span class="eyebrow">Agendamento</span>
+          <h2>Marque uma consulta</h2>
+          <p>Envie o pedido e a recepção confirma o horário pelo WhatsApp em até 2 horas, dentro do horário comercial.</p>
+        </div>
+        <table class="hours" aria-label="Horário de funcionamento">
+          <tbody>
+            <tr data-days="1,2,3,4,5"><th scope="row">Segunda a sexta</th><td>8h às 20h</td></tr>
+            <tr data-days="6"><th scope="row">Sábado</th><td>8h às 14h</td></tr>
+            <tr data-days="0"><th scope="row">Domingo e feriados</th><td>Só plantão</td></tr>
+            <tr><th scope="row">Pronto atendimento</th><td>24 horas</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <form id="booking-form" novalidate>
+        <div class="field"><label for="tutor">Seu nome</label><input id="tutor" name="tutor" autocomplete="name" required><span class="error" id="err-tutor"></span></div>
+        <div class="field"><label for="whats">WhatsApp</label><input id="whats" name="whats" type="tel" inputmode="tel" placeholder="(11) 90000-0000" autocomplete="tel" required><span class="error" id="err-whats"></span></div>
+        <div class="field"><label for="pet">Nome do pet</label><input id="pet" name="pet" required><span class="error" id="err-pet"></span></div>
+        <div class="field"><label for="especie">Espécie</label><select id="especie" name="especie"><option>Cão</option><option>Gato</option><option>Outro</option></select></div>
+        <div class="field"><label for="servico">Serviço</label><select id="servico" name="servico"><option>Consulta clínica</option><option>Vacinação</option><option>Exames</option><option>Avaliação cirúrgica</option><option>Odontologia</option></select></div>
+        <div class="field"><label for="data">Data preferida</label><input id="data" name="data" type="date" required><span class="error" id="err-data"></span></div>
+        <div class="field full"><label for="obs">O que está acontecendo? <span style="font-weight:400;color:var(--muted)">(opcional)</span></label><textarea id="obs" name="obs" placeholder="Ex.: está coçando a orelha há uma semana"></textarea></div>
+        <div class="form-foot">
+          <small>Para emergências, ligue para o plantão. Este formulário não é monitorado em tempo real.</small>
+          <button class="btn btn-primary" type="submit">Enviar pedido</button>
+        </div>
+        <div class="success" id="success" hidden aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+  <section id="contato">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">Contato</span><h2>Como chegar</h2></div>
+      <div class="contact">
+        <div><h3>Endereço</h3><p class="val">Rua dos Ipês, 450 · Vila Mariana</p><p>São Paulo – SP · CEP 04000-000</p><p>Estacionamento gratuito no local</p></div>
+        <div><h3>Telefones</h3><p class="val">(11) 4002-8922</p><p>Plantão 24h e agendamento</p><p class="val">(11) 90000-0000</p><p>WhatsApp da recepção</p></div>
+        <div><h3>E-mail</h3><p class="val">contato@clinicaipe.vet.br</p><p>Resultados de exames e orçamentos</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Clínica Veterinária Ipê · Responsável técnica: Dra. Marina Souza, CRMV-SP 00000</span>
+    <a href="#inicio">Voltar ao topo</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  $('year').textContent = new Date().getFullYear();
+
+  // Menu mobile
+  var toggle = $('menu-toggle'), menu = $('menu');
+  toggle.addEventListener('click', function () {
+    var open = menu.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+  menu.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') { menu.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); }
+  });
+
+  // Copiar telefone
+  $('copy-phone').addEventListener('click', function () {
+    var text = $('phone').textContent, status = $('copy-status');
+    var fallback = function () {
+      var r = document.createRange(); r.selectNodeContents($('phone'));
+      var s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      status.textContent = 'Número selecionado. Use Ctrl+C para copiar.';
+    };
+    try {
+      navigator.clipboard.writeText(text).then(function () { status.textContent = 'Número copiado.'; }, fallback);
+    } catch (e) { fallback(); }
+  });
+
+  // Abas de vacina
+  var tabs = document.querySelectorAll('[role="tab"]');
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      tabs.forEach(function (t) {
+        var sel = t === tab;
+        t.setAttribute('aria-selected', sel);
+        $(t.getAttribute('aria-controls')).hidden = !sel;
+      });
+    });
+  });
+
+  // Destaca o dia de hoje na tabela de horários
+  var today = String(new Date().getDay());
+  document.querySelectorAll('.hours tr[data-days]').forEach(function (tr) {
+    if (tr.dataset.days.split(',').indexOf(today) > -1) tr.classList.add('today');
+  });
+
+  // Formulário
+  var form = $('booking-form'), dateInput = $('data');
+  var iso = function (d) { return d.toISOString().slice(0, 10); };
+  dateInput.min = iso(new Date());
+  var dflt = new Date(); dflt.setDate(dflt.getDate() + 2); dateInput.value = iso(dflt);
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var ok = true;
+    var check = function (id, valid, msg) {
+      $('err-' + id).textContent = valid ? '' : msg;
+      if (!valid) ok = false;
+    };
+    check('tutor', $('tutor').value.trim().length > 1, 'Informe seu nome.');
+    check('whats', $('whats').value.replace(/\D/g, '').length >= 10, 'Informe o número com DDD.');
+    check('pet', $('pet').value.trim().length > 0, 'Informe o nome do pet.');
+    check('data', !!dateInput.value && dateInput.value >= dateInput.min, 'Escolha uma data a partir de hoje.');
+    if (!ok) return;
+    var d = new Date(dateInput.value + 'T12:00:00');
+    var when = d.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
+    var box = $('success');
+    box.innerHTML = '';
+    var strong = document.createElement('strong');
+    strong.textContent = 'Pedido pronto: ' + $('servico').value + ' para ' + $('pet').value.trim() + ', ' + when + '.';
+    var p = document.createElement('p');
+    p.textContent = 'Nesta versão de demonstração o pedido não é enviado. Quando o site for conectado a um sistema de agendamento, a recepção confirmará pelo WhatsApp ' + $('whats').value + '.';
+    box.append(strong, p);
+    box.hidden = false;
+  });
+})();
+</script>
+</body>
+</html>
